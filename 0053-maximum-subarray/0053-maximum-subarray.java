@@ -1,13 +1,14 @@
 class Solution {
     public int maxSubArray(int[] nums) {
-        int currsum=0;
-        int maxsum=Integer.MIN_VALUE;
+        int max=Integer.MIN_VALUE;
+        int sum=0;
         for(int el:nums){
-            currsum+=el;
-            maxsum=Math.max(maxsum,currsum);
-            if(currsum<0)currsum=0;
+            sum+=el;
+            max=Math.max(sum,max);
+            if(sum<0)sum=0;//consider negative sum when you get negative sum shoul have to eleminate this and start fresh from 0
         }
-        return maxsum;
+        return max;
     }
 }
+
 //standard kadane's algorithm
