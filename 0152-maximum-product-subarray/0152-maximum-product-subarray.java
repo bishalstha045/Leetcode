@@ -1,32 +1,32 @@
 class Solution {
     public int maxProduct(int[] nums) {
-        int currproduct=1;
-        int maxproduct=Integer.MIN_VALUE;
-        //from left to right
-        for(int el:nums){
-            currproduct*=el;
-            maxproduct=Math.max(currproduct,maxproduct);
-            if(currproduct==0)currproduct=1;
+        return Math.max(leftSum(nums), rightSum(nums));
+    }
+    public int leftSum(int [] nums){
+        int n= nums.length;
+        int max=Integer.MIN_VALUE;
+        int mul=1;
+        for(int i=0;i<n;i++){
+            mul *= nums[i];
+            max=Math.max(mul,max);
+            if(mul==0)mul=1;
         }
-        currproduct=1;
-        //from right to left
-        for(int i=nums.length-1;i>=0;i--){
-            currproduct*=nums[i];
-            maxproduct=Math.max(currproduct,maxproduct);
-            if(currproduct==0)currproduct=1;
+        return max;
+    }
+    public int rightSum(int [] nums){
+        int n= nums.length;
+        int max=Integer.MIN_VALUE;
+        int mul=1;
+        for(int i=n-1;i>=0;i--){
+            mul *= nums[i];
+            max=Math.max(mul,max);
+            if(mul==0)mul=1;
         }
-        return maxproduct;
+        return max;
     }
 }
 /*
-Approach:
-Use a running product while traversing the array from left to right and update
-the maximum product at each step. Reset the running product to 1 whenever a 0
-is encountered because any subarray crossing 0 will have a product of 0.
-A single traversal is not enough since an odd number of negative values may
-prevent the maximum product from being found. Therefore, perform another
-traversal from right to left. This second pass handles cases where the optimal
-subarray starts after the first negative or ends before the last negative.
-Time Complexity: O(n)
-Space Complexity: O(1)
-*/
+consider both sides multiplicatin beacuse in some cases multiplication sum of left might be greater otherwise right
+and findout max between them
+and another thing is you must consider edgecase for handling 0 product , you have already done this with maximum subarray by handling negative sum. 
+ */
