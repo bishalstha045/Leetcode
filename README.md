@@ -912,4 +912,5 @@ A collection of LeetCode problems solved using Java, covering data structures, a
 |  |
 | ------- |
 | [0169-majority-element](https://github.com/bishalstha045/Leetcode/tree/master/0169-majority-element) |
+| [0229-majority-element-ii](https://github.com/bishalstha045/Leetcode/tree/master/0229-majority-element-ii) |
 <!---LeetCode Topics End-->
