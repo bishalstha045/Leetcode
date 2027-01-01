@@ -908,4 +908,8 @@ A collection of LeetCode problems solved using Java, covering data structures, a
 |  |
 | ------- |
 | [0104-maximum-depth-of-binary-tree](https://github.com/bishalstha045/Leetcode/tree/master/0104-maximum-depth-of-binary-tree) |
+## Boyer–Moore Majority Vote Algorithm
+|  |
+| ------- |
+| [0169-majority-element](https://github.com/bishalstha045/Leetcode/tree/master/0169-majority-element) |
 <!---LeetCode Topics End-->
